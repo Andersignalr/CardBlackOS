@@ -84,12 +84,30 @@ body{
     display: flex;
     border-radius: 10px;
     gap: 8px;
+    color:#8aff8a;
+    background-color: #1c2c1b;
+    border: 2px solid #196824;
+    font-size: 14px;
+}
+
+.final .title{
+        color: #00ff0d;
+}
+
+
+/*
+.alert{
+    padding: 14px;
+    display: flex;
+    border-radius: 10px;
+    gap: 8px;
     color:#ffe68a;
     background-color: #272524;
     border: 2px solid #684819;
     font-size: 14px;
 }
 
-.final .title{
-        color: #ffd000;
-}
+.alert .title{
+    color: #ffd000;
+} 
+*/
