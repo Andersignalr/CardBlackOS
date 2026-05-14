@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+body{
+    background-color: #070b13;
+    color: rgb(240, 240, 240);
+    font-family: 'Inter';
+}
+
+.dashboard{
+    display: flex;
+    padding: 20px;
+}
+
+.head{
+    display: flex;
+    justify-content: space-between;
+}
+
+.expanded{
+    background-color: #101828;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.status{
+    background-color: #162C54;
+    color: #3CA1FF;
+    border: 2px solid #2056AC;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.os-info{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 40px;
+}
+
+.head{
+    padding-bottom: 16px;
+    border-bottom: 1px solid #162C54;
+}
+
+.campo{
+    display: flex;
+    gap: 10px;
+}
+
+.titulo{
+    color: rgb(116, 116, 129);
+    font-size: 14px;
+}
+
+.icon{
+    color: rgb(116, 116, 129);
+
+}
+
+.mid{
+    padding: 16px 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-bottom: 1px solid #162C54;
+}
+
+.footer{
+    padding:16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.description{
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.final{
+    padding: 14px;
+    display: flex;
+    border-radius: 10px;
+    gap: 8px;
+    color:#ffe68a;
+    background-color: #272524;
+    border: 2px solid #684819;
+    font-size: 14px;
+}
+
+.final .title{
+        color: #ffd000;
+}
