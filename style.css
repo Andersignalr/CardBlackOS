@@ -23,11 +23,27 @@ body{
 }
 
 .status{
+
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.blue{
     background-color: #162C54;
     color: #3CA1FF;
     border: 2px solid #2056AC;
-    padding: 5px 10px;
-    border-radius: 20px;
+}
+
+.green{
+        background-color: #0C3B30;
+    color: #07DC71;
+    border: 2px solid #068140;
+}
+
+.yellow{
+        background-color: #3C3620;
+    color: #DEC700;
+    border: 2px solid #967210;
 }
 
 .os-info{
