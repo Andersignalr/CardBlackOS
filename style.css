@@ -1,5 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
 body{
     background-color: #070b13;
     color: rgb(240, 240, 240);
@@ -9,6 +18,9 @@ body{
 .dashboard{
     display: flex;
     padding: 20px;
+    justify-content: start;
+    align-items: start;
+    gap: 20px;
 }
 
 .head{
@@ -28,19 +40,19 @@ body{
     border-radius: 20px;
 }
 
-.blue{
+.status.blue{
     background-color: #162C54;
     color: #3CA1FF;
     border: 2px solid #2056AC;
 }
 
-.green{
+.status.green{
         background-color: #0C3B30;
     color: #07DC71;
     border: 2px solid #068140;
 }
 
-.yellow{
+.status.yellow{
         background-color: #3C3620;
     color: #DEC700;
     border: 2px solid #967210;
@@ -127,3 +139,352 @@ body{
     color: #ffd000;
 } 
 */
+
+.cardM{
+    width:220px;
+    padding:16px;
+    border-radius:16px;
+
+    background:#101828;
+    color:white;
+
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.descricaoM{
+    font-size:15px;
+    line-height:1.3;
+
+    display:-webkit-box;
+    -webkit-line-clamp:3; /* quantidade de linhas */
+    -webkit-box-orient:vertical;
+
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.footerM{
+    margin-top:auto;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.statusM{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+}
+
+.statusM.green{
+    background:#19d34a;
+}
+
+.statusM.blue{
+    background:#1960d3;
+}
+
+.statusM.yellow{
+    background:#d3b719;
+}
+
+.cardM span{
+    color: #bdbdbd;
+    font-size: 14px;
+}
+
+/* ---------- */
+
+.curtaM{
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+}
+
+
+.shrunk .os-info{
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.shrunk .head{
+    border: none !important;
+    padding: 0;
+}
+
+.shrunk .footer{
+    padding: 8px 0 0 0;
+    gap: 8px;
+}
+
+.shrunk.expanded{
+    width: 220px;
+}
+
+.shrunk span{
+    color: #bdbdbd;
+    font-size: 14px;
+}
+
+.shrunk .description{
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+
+}
+
+.shrunk i{
+	display: none !important;
+}
+
+.shrunk .head .status{
+	display: none !important;
+}
+
+.shrunk .mid{
+	display: none !important;
+}
+
+.shrunk .footer .titulo{
+	display: none !important;
+}
+
+.shrunk .final{
+	display: none !important;
+}
+
+.shrunk .usuarioM{
+	display: block  !important;
+}
+
+.shrunk .footerM{
+	display: flex  !important;
+}
+
+/* --------- */
+
+/* =========================
+   MODAL
+========================= */
+
+.blurBox{
+    position: fixed;
+    inset: 0;
+
+    background: rgba(7, 11, 19, 0.55);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 999;
+}
+
+.modal{
+    width: 520px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 24px;
+    border-radius: 20px;
+
+    background: #101828;
+
+    border: 1px solid #162C54;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.45);
+}
+
+/* =========================
+   TITULO / ID
+========================= */
+
+.modal .id{
+    font-size: 1.5rem;
+    font-weight: bold;
+
+    color: white;
+
+    margin-bottom: 10px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.modal input,
+.modal textarea,
+.modal select{
+
+    width: 100%;
+
+    background: #0B1220;
+    color: rgb(240,240,240);
+
+    border: 1px solid #1B2940;
+    border-radius: 12px;
+
+    padding: 14px 16px;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: .2s ease;
+}
+
+/* placeholders */
+
+.modal input::placeholder,
+.modal textarea::placeholder{
+    color: rgb(116, 116, 129);
+}
+
+/* focus */
+
+.modal input:focus,
+.modal textarea:focus,
+.modal select:focus{
+
+    border-color: #2056AC;
+
+    box-shadow:
+        0 0 0 4px rgba(60,161,255,0.12);
+}
+
+/* =========================
+   TEXTAREA
+========================= */
+
+.modal textarea{
+    resize: none;
+    min-height: 110px;
+}
+
+/* =========================
+   SELECT
+========================= */
+
+.modal select{
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    cursor: pointer;
+
+    padding-right: 45px;
+
+    background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 5l6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+/* options */
+
+.modal select option{
+    background: #101828;
+    color: white;
+}
+
+/* =========================
+   DATETIME ICON
+========================= */
+
+.modal input[type="datetime-local"]::-webkit-calendar-picker-indicator{
+    filter: invert(1);
+    cursor: pointer;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+.modal::-webkit-scrollbar{
+    width: 10px;
+}
+
+.modal::-webkit-scrollbar-track{
+    background: #0B1220;
+    border-radius: 20px;
+}
+
+.modal::-webkit-scrollbar-thumb{
+    background: #2056AC;
+    border-radius: 20px;
+}
+
+/* modal começa escondido */
+
+.blurBox{
+    opacity:0;
+    visibility:hidden;
+
+    transition:.2s;
+}
+
+/* modal aberto */
+
+.blurBox.active{
+    opacity:1;
+    visibility:visible;
+}
+
+/* animação do modal */
+
+.modal{
+    transform:scale(.90);
+    transition:.2s;
+}
+
+.blurBox.active .modal{
+    transform:scale(1);
+}
+
+/* botão fechar */
+
+.closeModal{
+
+    position:absolute;
+    top:16px;
+    right:16px;
+
+    width:36px;
+    height:36px;
+
+    border:none;
+    border-radius:10px;
+
+    background:#162033;
+    color:white;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.closeModal:hover{
+    background:#2056AC;
+}
+
+/* necessário pro botão absoluto */
+
+.modal{
+    position:relative;
+}

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,13 +8,15 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
     <div class="dashboard">
-        <div class="expanded">
+
+        <div class="expanded " onclick="toggleCard(event, this)">
             <div class="head">
                 <div class="os-info">
                     <i class="fa-solid fa-hashtag"></i>
-                    OS-894461
+                    87485
                 </div>
                 <div class="status yellow">
                     Em andamento
@@ -56,8 +59,8 @@
                 <div class="campo">
                     <div class="icon"><i class="fa-regular fa-calendar-days"></i></div>
                     <div class="texto">
-                        <div class="titulo">Período</div>
-                        <div class="description">Impressora HP LaserJet Pro</div>
+                        <div class="titulo">Data</div>
+                        <div class="description">07/05/2026</div>
                     </div>
                 </div>
             </div>
@@ -74,12 +77,53 @@
                     <div class="finalIcon title"><i class="fa-regular fa-compass"></i></div>
                     <div class="description">
                         <div class="title">Observação</div>
-                        <div class="text">Cliente solicitou urgência no atendimento.</div>
+                        <div class="text">Cliente solicitou urgência no atendimento. Manutenção preventiva e limpeza
+                            geral do Equipamento. Substituição de peças desgastadas.</div>
                     </div>
+                </div>
+
+                <span class="usuarioM" style="display: none;">Delfino II</span>
+
+                <div class="footerM" style="display: none;">
+                    <div class="statusM yellow"></div>
+                    <span>08/05/2026 09:48</span>
                 </div>
 
             </div>
         </div>
+
+        <div class="blurBox" id="modalOverlay">
+
+            <div class="modal">
+
+                <button class="closeModal" onclick="fecharModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <div class="id">87485</div>
+
+                <select id="status">
+                    <option value="Em andamento">Em andamento</option>
+                    <option value="Pendente">Pendente</option>
+                    <option value="Finalizado">Finalizado</option>
+                </select>
+
+                <input id="equipamento" placeholder="Equipamento">
+                <input id="patrimonio" placeholder="patrimonio">
+                <input id="unidade" placeholder="unidade">
+                <input id="responsavel" placeholder="responsavel">
+                <input id="data" class="data" type="datetime-local">
+
+                <textarea id="descricao" placeholder="Descrição"></textarea>
+                <textarea id="observacoes" placeholder="Observações"></textarea>
+
+            </div>
+
+        </div>
+
     </div>
+
+    <script src="script.js"></script>
 </body>
+
 </html>

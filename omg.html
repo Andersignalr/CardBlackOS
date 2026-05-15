@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Dashboard Cards</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Inter", sans-serif;
+}
+
+body{
+    background:#070b13;
+    color:#f0f0f0;
+    min-height:100vh;
+    padding:30px;
+}
+
+.dashboard{
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+    width:240px;
+
+    background:#101828;
+    border-radius:18px;
+
+    padding:16px;
+
+    cursor:pointer;
+
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+
+    transition:
+        width .35s ease,
+        transform .2s ease,
+        border .25s ease,
+        box-shadow .25s ease;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+}
+
+.card.expanded{
+    width:430px;
+    border:1px solid #2056AC;
+
+    box-shadow:
+        0 0 0 1px rgba(60,161,255,.15),
+        0 10px 40px rgba(0,0,0,.35);
+}
+
+/* =========================
+   HEAD
+========================= */
+
+.head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.os-info{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-weight:600;
+}
+
+.status{
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.yellow{
+    background:#3C3620;
+    color:#DEC700;
+    border:1px solid #967210;
+}
+
+.green{
+    background:#0C3B30;
+    color:#07DC71;
+    border:1px solid #068140;
+}
+
+.blue{
+    background:#162C54;
+    color:#3CA1FF;
+    border:1px solid #2056AC;
+}
+
+/* =========================
+   PREVIEW
+========================= */
+
+.preview{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.descricao{
+    color:#d6d6d6;
+    line-height:1.45;
+    font-size:14px;
+
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+
+    overflow:hidden;
+}
+
+.footer-preview{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-top:4px;
+}
+
+.status-dot{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#19d34a;
+}
+
+.data{
+    font-size:13px;
+    color:#8c8c98;
+}
+
+/* =========================
+   DETAILS
+========================= */
+
+.details{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+
+    transition:
+        max-height .45s ease,
+        opacity .25s ease;
+
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.card.expanded .details{
+    max-height:1000px;
+    opacity:1;
+}
+
+/* =========================
+   CAMPOS
+========================= */
+
+.campo{
+    display:flex;
+    gap:12px;
+}
+
+.icon{
+    color:#7a7f8d;
+    width:18px;
+    margin-top:2px;
+}
+
+.texto{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.titulo{
+    color:#7a7f8d;
+    font-size:13px;
+}
+
+.valor{
+    color:#f1f1f1;
+    line-height:1.4;
+}
+
+/* =========================
+   SEPARADOR
+========================= */
+
+.separator{
+    width:100%;
+    height:1px;
+    background:#1a2942;
+}
+
+/* =========================
+   ALERTA FINAL
+========================= */
+
+.final{
+    padding:14px;
+    border-radius:12px;
+
+    display:flex;
+    gap:10px;
+
+    background:#1c2c1b;
+    border:1px solid #196824;
+
+    color:#a8ffb1;
+}
+
+.final .title{
+    color:#2dff57;
+    font-weight:700;
+    margin-bottom:4px;
+}
+
+.final .text{
+    line-height:1.45;
+    font-size:14px;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media(max-width:700px){
+
+    .dashboard{
+        flex-direction:column;
+    }
+
+    .card,
+    .card.expanded{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- CARD 1 -->
+
+    <div class="card expanded" onclick="toggleCard(this)">
+
+        <div class="head">
+
+            <div class="os-info">
+                <i class="fa-solid fa-hashtag"></i>
+                87485
+            </div>
+
+            <div class="status yellow">
+                Em andamento
+            </div>
+
+        </div>
+
+        <!-- PREVIEW -->
+
+        <div class="preview">
+
+            <div class="descricao">
+                Manutenção preventiva e limpeza geral do equipamento.
+                Substituição de peças desgastadas e revisão completa.
+            </div>
+
+            <div class="footer-preview">
+
+                <div class="status-dot"></div>
+
+                <div class="data">
+                    08/05/2026 09:48
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- DETAILS -->
+
+        <div class="details">
+
+            <div class="separator"></div>
+
+            <div class="campo">
+
+                <div class="icon">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+
+                <div class="texto">
+                    <div class="titulo">Equipamento</div>
+                    <div class="valor">
+                        Impressora HP LaserJet Pro
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="campo">
+
+                <div class="icon">
+                    <i class="fa-regular fa-file-lines"></i>
+                </div>
+
+                <div class="texto">
+                    <div class="titulo">Patrimônio</div>
+                    <div class="valor">
+                        186459
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="campo">
+
+                <div class="icon">
+                    <i class="fa-solid fa-house-chimney-medical"></i>
+                </div>
+
+                <div class="texto">
+                    <div class="titulo">Unidade</div>
+                    <div class="valor">
+                        Maracanã II
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="campo">
+
+                <div class="icon">
+                    <i class="fa-solid fa-person-hiking"></i>
+                </div>
+
+                <div class="texto">
+                    <div class="titulo">Responsável</div>
+                    <div class="valor">
+                        Anderson
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="campo">
+
+                <div class="icon">
+                    <i class="fa-regular fa-calendar-days"></i>
+                </div>
+
+                <div class="texto">
+                    <div class="titulo">Período</div>
+                    <div class="valor">
+                        08/05/2026 até 12/05/2026
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="separator"></div>
+
+            <div>
+
+                <div class="titulo" style="margin-bottom:8px;">
+                    Descrição
+                </div>
+
+                <div class="valor">
+                    Manutenção preventiva e limpeza geral do equipamento.
+                    Substituição de peças desgastadas e atualização de firmware.
+                </div>
+
+            </div>
+
+            <div class="final">
+
+                <div>
+                    <i class="fa-regular fa-compass"></i>
+                </div>
+
+                <div>
+
+                    <div class="title">
+                        Observação
+                    </div>
+
+                    <div class="text">
+                        Cliente solicitou urgência no atendimento.
+                        Equipamento apresenta falhas intermitentes.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CARD 2 -->
+
+    <div class="card" onclick="toggleCard(this)">
+
+        <div class="head">
+
+            <div class="os-info">
+                <i class="fa-solid fa-hashtag"></i>
+                87486
+            </div>
+
+            <div class="status green">
+                Finalizado
+            </div>
+
+        </div>
+
+        <div class="preview">
+
+            <div class="descricao">
+                Troca de toner e limpeza interna da impressora.
+            </div>
+
+            <div class="footer-preview">
+
+                <div class="status-dot"></div>
+
+                <div class="data">
+                    10/05/2026 14:12
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="details">
+
+            <div class="separator"></div>
+
+            <div class="campo">
+
+                <div class="icon">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+
+                <div class="texto">
+                    <div class="titulo">Equipamento</div>
+                    <div class="valor">
+                        Epson EcoTank L3250
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="campo">
+
+                <div class="icon">
+                    <i class="fa-solid fa-house"></i>
+                </div>
+
+                <div class="texto">
+                    <div class="titulo">Unidade</div>
+                    <div class="valor">
+                        Delfino II
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="final">
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                </div>
+
+                <div>
+
+                    <div class="title">
+                        Serviço concluído
+                    </div>
+
+                    <div class="text">
+                        Equipamento funcionando normalmente após manutenção.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleCard(card){
+
+    const expanded = card.classList.contains('expanded')
+
+    document.querySelectorAll('.card').forEach(c=>{
+        c.classList.remove('expanded')
+    })
+
+    if(!expanded){
+        card.classList.add('expanded')
+    }
+
+}
+
+</script>
+
+</body>
+</html>
